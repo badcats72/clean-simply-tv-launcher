@@ -124,7 +124,7 @@ public class CustomizeActivity extends Activity {
             finish();
             return true;
         }
-        return super.dispatchKeyEvent(event);
+        return Sounds.move(this, event) || super.dispatchKeyEvent(event);
     }
 
     // ---------------------------------------------------------------- Sections
@@ -242,10 +242,10 @@ public class CustomizeActivity extends Activity {
             Sounds.validation(this);
             render(rowIndex);
         });
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        Sounds.muteClick(new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(t.type.label(this))
                 .setItems(labels.toArray(new String[0]), (dlg, which) -> actions.get(which).run())
-                .show();
+                .show().getListView());
     }
 
     interface PortCallback {
@@ -275,10 +275,10 @@ public class CustomizeActivity extends Activity {
             Toast.makeText(this, R.string.no_sources, Toast.LENGTH_SHORT).show();
             return;
         }
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        Sounds.muteClick(new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(getString(R.string.choose_port, type.label(this)))
                 .setItems(labels.toArray(new String[0]), (dlg, which) -> cb.chosen(ids.get(which)))
-                .show();
+                .show().getListView());
     }
 
     private String inputName(String id) {
@@ -399,7 +399,7 @@ public class CustomizeActivity extends Activity {
             if (!r.optString("country").isEmpty()) sb.append(" (").append(r.optString("country")).append(')');
             labels[i] = sb.toString();
         }
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        Sounds.muteClick(new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.city)
                 .setItems(labels, (dlg, which) -> {
                     JSONObject r = results.optJSONObject(which);
@@ -407,7 +407,7 @@ public class CustomizeActivity extends Activity {
                     Sounds.validation(this);
                     render(1);
                 })
-                .show();
+                .show().getListView());
     }
 
     // --- Sons
@@ -436,6 +436,7 @@ public class CustomizeActivity extends Activity {
         v.setText(text);
         v.setSingleLine(true);
         v.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        Sounds.muteClick(v);
         v.setOnFocusChangeListener((view, has) -> {
             if (has) Sounds.navigation(this);
         });

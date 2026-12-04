@@ -197,7 +197,7 @@ public class AppsActivity extends Activity {
     @Override
     public boolean dispatchKeyEvent(android.view.KeyEvent event) {
         Sounds.key(event);
-        return super.dispatchKeyEvent(event);
+        return Sounds.move(this, event) || super.dispatchKeyEvent(event);
     }
 
     @Override

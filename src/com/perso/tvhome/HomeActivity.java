@@ -175,7 +175,7 @@ public class HomeActivity extends Activity {
             openCustomize();
             return true;
         }
-        return super.dispatchKeyEvent(event);
+        return Sounds.move(this, event) || super.dispatchKeyEvent(event);
     }
 
     @Override

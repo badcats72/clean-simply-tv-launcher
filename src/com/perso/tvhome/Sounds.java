@@ -1,10 +1,14 @@
 package com.perso.tvhome;
 
+import android.app.Activity;
 import android.content.Context;
 import android.media.AudioAttributes;
 import android.media.SoundPool;
 import android.os.SystemClock;
 import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewParent;
+import android.widget.ScrollView;
 
 /** Sons de navigation (courts WAV chargés une fois en mémoire : lecture immédiate). */
 final class Sounds {
@@ -46,6 +50,39 @@ final class Sounds {
     /** Une tuile / une ligne vient de prendre le focus. */
     static void navigation(Context ctx) {
         if (SystemClock.uptimeMillis() - lastArrowKey < 400) play(ctx, navigation);
+    }
+
+    /**
+     * Flèches : le launcher déplace lui-même le focus, sinon Android joue en plus son propre « tic »
+     * de navigation par-dessus le nôtre. Renvoie true si la touche est traitée.
+     */
+    static boolean move(Activity a, KeyEvent e) {
+        if (e.getAction() != KeyEvent.ACTION_DOWN || pool == null || !Prefs.soundsOn(a)) return false;
+        int dir;
+        switch (e.getKeyCode()) {
+            case KeyEvent.KEYCODE_DPAD_UP: dir = View.FOCUS_UP; break;
+            case KeyEvent.KEYCODE_DPAD_DOWN: dir = View.FOCUS_DOWN; break;
+            case KeyEvent.KEYCODE_DPAD_LEFT: dir = View.FOCUS_LEFT; break;
+            case KeyEvent.KEYCODE_DPAD_RIGHT: dir = View.FOCUS_RIGHT; break;
+            default: return false;
+        }
+        View focused = a.getCurrentFocus();
+        if (focused == null) return false;
+        // Haut / Bas dans une liste qui défile : la ScrollView s'en charge (elle défile aussi), sans son système
+        if (dir == View.FOCUS_UP || dir == View.FOCUS_DOWN) {
+            for (ViewParent p = focused.getParent(); p instanceof View; p = p.getParent()) {
+                if (p instanceof ScrollView) return false;
+            }
+        }
+        View next = focused.focusSearch(dir);
+        if (next == null) return false;
+        if (next != focused) next.requestFocus(dir);
+        return true;
+    }
+
+    /** Clic : pas de son système là où on joue déjà le son de validation. */
+    static void muteClick(View v) {
+        v.setSoundEffectsEnabled(!Prefs.soundsOn(v.getContext()));
     }
 
     static void back(Context ctx) {
