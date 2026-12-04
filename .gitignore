@@ -1,0 +1,7 @@
+# Compilation
+build/
+# Clé de signature locale (ne jamais publier)
+*.keystore
+*.jks
+# Réglages de votre TV
+config.properties

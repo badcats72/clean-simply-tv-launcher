@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <!-- Horloge -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="56dp"
+        android:layout_marginTop="40dp"
+        android:orientation="vertical">
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="HH:mm"
+            android:format24Hour="HH:mm"
+            android:textColor="#FFFFFF"
+            android:textSize="64sp"
+            android:fontFamily="sans-serif-thin" />
+
+        <TextClock
+            android:id="@+id/date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="EEEE d MMMM"
+            android:format24Hour="EEEE d MMMM"
+            android:textColor="#99FFFFFF"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif-light"
+            android:letterSpacing="0.05" />
+    </LinearLayout>
+
+    <!-- Météo -->
+    <LinearLayout
+        android:id="@+id/weather"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|top"
+        android:layout_marginEnd="56dp"
+        android:layout_marginTop="40dp"
+        android:gravity="end"
+        android:orientation="vertical"
+        android:visibility="invisible">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/weather_icon"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:layout_marginEnd="14dp" />
+
+            <TextView
+                android:id="@+id/weather_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#FFFFFF"
+                android:textSize="64sp"
+                android:fontFamily="sans-serif-thin" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/weather_desc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#99FFFFFF"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif-light"
+            android:letterSpacing="0.05" />
+
+        <TextView
+            android:id="@+id/weather_range"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#66FFFFFF"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif-light"
+            android:letterSpacing="0.05" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tiles"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|bottom"
+        android:layout_marginBottom="44dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical">
+
+    <!-- Tuiles -->
+    <LinearLayout
+        android:id="@+id/cards"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="horizontal">
+
+        <FrameLayout android:id="@+id/card_ps5" style="@style/Card" android:background="@drawable/card_ps5">
+            <ImageView style="@style/CardArt" android:src="@drawable/img_ps5" />
+            <TextView android:id="@+id/console_title" style="@style/CardTitle" />
+            <TextView android:id="@+id/console_sub" style="@style/CardSub" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/card_pc" style="@style/Card" android:background="@drawable/card_pc">
+            <ImageView style="@style/CardArt" android:src="@drawable/img_pc" />
+            <TextView android:id="@+id/pc_title" style="@style/CardTitle" />
+            <TextView android:id="@+id/pc_sub" style="@style/CardSub" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/card_yt" style="@style/Card" android:background="@drawable/card_yt">
+            <ImageView style="@style/CardArt" android:src="@drawable/art_yt" />
+            <TextView style="@style/CardTitle" android:text="SmartTube" />
+            <TextView style="@style/CardSub" android:text="YOUTUBE" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/card_src" style="@style/Card" android:background="@drawable/card_src">
+            <ImageView style="@style/CardArt" android:src="@drawable/art_src" />
+            <TextView style="@style/CardTitle" android:text="@string/sources" />
+            <TextView style="@style/CardSub" android:text="@string/tile_sources_sub" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/card_set" style="@style/Card" android:background="@drawable/card_set">
+            <ImageView style="@style/CardArt" android:src="@drawable/art_set" />
+            <TextView style="@style/CardTitle" android:text="@string/tile_settings" />
+            <TextView style="@style/CardSub" android:text="@string/tile_settings_sub" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Barre Applications -->
+    <LinearLayout
+        android:id="@+id/card_apps"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginTop="22dp"
+        android:background="@drawable/card_apps"
+        android:foreground="@drawable/bar_focus"
+        android:elevation="4dp"
+        android:focusable="true"
+        android:clickable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="18dp">
+
+        <ImageView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/ic_apps" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="18dp"
+            android:text="@string/apps"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:fontFamily="sans-serif-medium" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/apps_hint"
+            android:textColor="#80FFFFFF"
+            android:textSize="11sp"
+            android:letterSpacing="0.1" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="8dp"
+            android:src="@drawable/ic_chevron" />
+    </LinearLayout>
+    </LinearLayout>
+
+    <!-- Panneau des sources -->
+    <FrameLayout
+        android:id="@+id/sources_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#B3000000"
+        android:elevation="60dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/panel"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/sources"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <LinearLayout
+                android:id="@+id/sources_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

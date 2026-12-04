@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Accueil</string>
+    <string name="sources">Sources</string>
+    <string name="tile_sources_sub">ENTRÉES</string>
+    <string name="tile_settings">Paramètres</string>
+    <string name="tile_settings_sub">SYSTÈME</string>
+    <string name="apps">Applications</string>
+    <string name="apps_hint">TOUTES LES APPLIS · PLAY STORE</string>
+    <string name="apps_count">%d APPLIS</string>
+    <string name="no_sources">Aucune source détectée</string>
+    <string name="app_not_found">Application introuvable</string>
+    <string name="cannot_open">Impossible d\'ouvrir</string>
+
+    <string name="w_sunny">Ensoleillé</string>
+    <string name="w_clear">Ciel dégagé</string>
+    <string name="w_mainly_clear">Peu nuageux</string>
+    <string name="w_partly_cloudy">Éclaircies</string>
+    <string name="w_overcast">Couvert</string>
+    <string name="w_fog">Brouillard</string>
+    <string name="w_drizzle">Bruine</string>
+    <string name="w_rain">Pluie</string>
+    <string name="w_snow">Neige</string>
+    <string name="w_showers">Averses</string>
+    <string name="w_snow_showers">Averses de neige</string>
+    <string name="w_storm">Orage</string>
+    <string name="w_unknown">—</string>
+
+    <string name="key_service_label">Touches Accueil</string>
+    <string name="key_service_desc">Redirige les touches d\'applis de la télécommande (YouTube, Netflix, Prime Video, Micro) vers les actions de config.properties.</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Prise HDMI -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="160dp" android:height="110dp"
+    android:viewportWidth="160" android:viewportHeight="110">
+
+    <!-- Câble -->
+    <path android:strokeColor="#FF1F2937" android:strokeWidth="12" android:strokeLineCap="round"
+        android:pathData="M80,-6 L80,20" />
+
+    <!-- Corps -->
+    <path android:fillColor="#FF1F2937" android:strokeColor="#FF374151" android:strokeWidth="1.5"
+        android:pathData="M60,18 h40 a6,6 0 0 1 6,6 v30 h-52 v-30 a6,6 0 0 1 6,-6 Z" />
+    <path android:fillColor="#FF2DD4BF" android:pathData="M62,40 h36 v3 h-36 Z" />
+
+    <!-- Connecteur métal -->
+    <path android:pathData="M56,54 h48 v22 l-9,12 h-30 l-9,-12 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="56" android:startY="54" android:endX="104" android:endY="88">
+                <item android:offset="0" android:color="#FFF1F5F9" />
+                <item android:offset="1" android:color="#FF94A3B8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FF334155" android:pathData="M63,61 h34 v12 l-6,8 h-22 l-6,-8 Z" />
+    <path android:fillColor="#FFCBD5E1" android:pathData="M67,66 h26 v4 h-26 Z" />
+</vector>
