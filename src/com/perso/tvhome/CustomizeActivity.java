@@ -264,7 +264,7 @@ public class CustomizeActivity extends Activity {
             for (TvInputInfo info : list) {
                 if (!info.isPassthroughInput() || !info.getServiceInfo().packageName.startsWith(pkg)) continue;
                 String label = info.loadLabel(this).toString();
-                CharSequence custom = info.loadCustomLabel(this);
+                CharSequence custom = InputNames.translate(this, info.loadCustomLabel(this));
                 if (custom != null && custom.length() > 0 && !custom.toString().equals(label)) label += "  —  " + custom;
                 if (info.getId().equals(current)) label = "✓  " + label;
                 ids.add(info.getId());

@@ -63,3 +63,8 @@ key_service_desc	Sends the app keys of the remote (YouTube, Netflix, Prime Video
 fixed_tile	always there	toujours là	immer da	siempre presente	sempre presente	sempre presente	altijd aanwezig	zawsze widoczny
 sounds	Sounds	Sons	Töne	Sonidos	Sons	Suoni	Geluiden	Dźwięki
 sounds_on	Navigation sounds	Sons de navigation	Navigationstöne	Sonidos de navegación	Sons de navegação	Suoni di navigazione	Navigatiegeluiden	Dźwięki nawigacji
+input_computer	Computer	Ordinateur	Computer	Ordenador	Computador	Computer	Computer	Komputer
+input_game_console	Game console	Console de jeux	Spielkonsole	Consola de juegos	Consola de jogos	Console per videogiochi	Gameconsole	Konsola do gier
+input_bluray	Blu-ray player	Lecteur Blu-ray	Blu-ray-Player	Reproductor Blu-ray	Leitor Blu-ray	Lettore Blu-ray	Blu-ray-speler	Odtwarzacz Blu-ray
+input_dvd	DVD player	Lecteur DVD	DVD-Player	Reproductor de DVD	Leitor de DVD	Lettore DVD	Dvd-speler	Odtwarzacz DVD
+input_settop	Set-top box	Décodeur	Set-Top-Box	Decodificador	Descodificador	Decoder	Settopbox	Dekoder

@@ -18,7 +18,7 @@ Made for **older, low-memory Android TVs**: it was built and tested on a **Conti
 | **HDMI port of a tile** | **Language** | |
 | <a href="images/hdmi-port.png"><img src="images/hdmi-port.png" width="280" alt="Choosing the HDMI input of a tile"></a> | <a href="images/language.png"><img src="images/language.png" width="280" alt="Choosing the language"></a> | |
 
-Real screenshots of the TV (1920x1080 interface). Input names such as "Ordinateur" come from the TV's own settings.
+Real screenshots of the TV (1920x1080 interface). Input names picked in the TV's settings (Computer, Game console, Blu-ray player, DVD player, Set-top box) are shown in the launcher's language.
 
 **The interface is available in English, French, German, Spanish, Portuguese, Italian, Dutch and Polish** (it follows the TV's language, or can be set in Customize).
 

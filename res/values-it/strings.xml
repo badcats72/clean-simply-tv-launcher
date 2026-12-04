@@ -64,4 +64,9 @@
     <string name="fixed_tile">sempre presente</string>
     <string name="sounds">Suoni</string>
     <string name="sounds_on">Suoni di navigazione</string>
+    <string name="input_computer">Computer</string>
+    <string name="input_game_console">Console per videogiochi</string>
+    <string name="input_bluray">Lettore Blu-ray</string>
+    <string name="input_dvd">Lettore DVD</string>
+    <string name="input_settop">Decoder</string>
 </resources>

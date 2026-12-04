@@ -64,4 +64,9 @@
     <string name="fixed_tile">altijd aanwezig</string>
     <string name="sounds">Geluiden</string>
     <string name="sounds_on">Navigatiegeluiden</string>
+    <string name="input_computer">Computer</string>
+    <string name="input_game_console">Gameconsole</string>
+    <string name="input_bluray">Blu-ray-speler</string>
+    <string name="input_dvd">Dvd-speler</string>
+    <string name="input_settop">Settopbox</string>
 </resources>

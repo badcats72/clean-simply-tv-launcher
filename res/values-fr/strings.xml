@@ -64,4 +64,9 @@
     <string name="fixed_tile">toujours là</string>
     <string name="sounds">Sons</string>
     <string name="sounds_on">Sons de navigation</string>
+    <string name="input_computer">Ordinateur</string>
+    <string name="input_game_console">Console de jeux</string>
+    <string name="input_bluray">Lecteur Blu-ray</string>
+    <string name="input_dvd">Lecteur DVD</string>
+    <string name="input_settop">Décodeur</string>
 </resources>

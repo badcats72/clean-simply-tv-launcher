@@ -64,4 +64,9 @@
     <string name="fixed_tile">zawsze widoczny</string>
     <string name="sounds">Dźwięki</string>
     <string name="sounds_on">Dźwięki nawigacji</string>
+    <string name="input_computer">Komputer</string>
+    <string name="input_game_console">Konsola do gier</string>
+    <string name="input_bluray">Odtwarzacz Blu-ray</string>
+    <string name="input_dvd">Odtwarzacz DVD</string>
+    <string name="input_settop">Dekoder</string>
 </resources>

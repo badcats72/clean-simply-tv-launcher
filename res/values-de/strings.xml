@@ -64,4 +64,9 @@
     <string name="fixed_tile">immer da</string>
     <string name="sounds">Töne</string>
     <string name="sounds_on">Navigationstöne</string>
+    <string name="input_computer">Computer</string>
+    <string name="input_game_console">Spielkonsole</string>
+    <string name="input_bluray">Blu-ray-Player</string>
+    <string name="input_dvd">DVD-Player</string>
+    <string name="input_settop">Set-Top-Box</string>
 </resources>

@@ -268,7 +268,7 @@ public class HomeActivity extends Activity {
                 if (info.isHidden(this)) continue;
                 // Uniquement les vraies entrées de la TV (pas celles des applis type Play Films)
                 if (!info.getServiceInfo().packageName.startsWith(sourcesPackage)) continue;
-                CharSequence label = info.loadCustomLabel(this);
+                CharSequence label = InputNames.translate(this, info.loadCustomLabel(this));
                 if (label == null || label.length() == 0) label = info.loadLabel(this);
 
                 TextView item = (TextView) inflater.inflate(R.layout.source_item, sourcesList, false);
