@@ -15,8 +15,8 @@ Made for **older, low-memory Android TVs**: it was built and tested on a **Conti
 | Sources panel | Apps grid | Customize (Right on Settings) |
 |---|---|---|
 | <a href="images/sources.png"><img src="images/sources.png" width="280" alt="Sources panel"></a> | <a href="images/apps.png"><img src="images/apps.png" width="280" alt="Apps grid"></a> | <a href="images/customize.png"><img src="images/customize.png" width="280" alt="Customize screen: tiles on the home screen"></a> |
-| **HDMI port of a tile** | **Language** | |
-| <a href="images/hdmi-port.png"><img src="images/hdmi-port.png" width="280" alt="Choosing the HDMI input of a tile"></a> | <a href="images/language.png"><img src="images/language.png" width="280" alt="Choosing the language"></a> | |
+| **HDMI port of a tile** | **Language** | **Minimal setup (5 tiles)** |
+| <a href="images/hdmi-port.png"><img src="images/hdmi-port.png" width="280" alt="Choosing the HDMI input of a tile"></a> | <a href="images/language.png"><img src="images/language.png" width="280" alt="Choosing the language"></a> | <a href="images/home-minimal.png"><img src="images/home-minimal.png" width="280" alt="Minimal home screen: PC, PS5, SmartTube, Sources, Settings"></a> |
 
 Real screenshots of the TV (1920x1080 interface). Input names picked in the TV's settings (Computer, Game console, Blu-ray player, DVD player, Set-top box) are shown in the launcher's language.
 
