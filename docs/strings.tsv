@@ -1,0 +1,65 @@
+key	en	fr	de	es	pt	it	nl	pl
+app_name	Home	Accueil	Startseite	Inicio	Início	Home	Start	Ekran główny
+sources	Sources	Sources	Quellen	Fuentes	Fontes	Sorgenti	Bronnen	Źródła
+tile_sources_sub	INPUTS	ENTRÉES	EINGÄNGE	ENTRADAS	ENTRADAS	INGRESSI	INGANGEN	WEJŚCIA
+tile_settings	Settings	Paramètres	Einstellungen	Ajustes	Definições	Impostazioni	Instellingen	Ustawienia
+tile_settings_sub	SYSTEM	SYSTÈME	SYSTEM	SISTEMA	SISTEMA	SISTEMA	SYSTEEM	SYSTEM
+tile_tv	TV	Télé	TV	TV	TV	TV	TV	TV
+sub_channels	CHANNELS	CHAÎNES	SENDER	CANALES	CANAIS	CANALI	ZENDERS	KANAŁY
+sub_youtube	YOUTUBE	YOUTUBE	YOUTUBE	YOUTUBE	YOUTUBE	YOUTUBE	YOUTUBE	YOUTUBE
+sub_live	LIVE	DIRECT	LIVE	DIRECTO	DIRETO	LIVE	LIVE	NA ŻYWO
+sub_films	FILMS &amp; SERIES	FILMS &amp; SÉRIES	FILME &amp; SERIEN	PELÍCULAS Y SERIES	FILMES E SÉRIES	FILM E SERIE	FILMS &amp; SERIES	FILMY I SERIALE
+sub_music	MUSIC	MUSIQUE	MUSIK	MÚSICA	MÚSICA	MUSICA	MUZIEK	MUZYKA
+sub_media	MEDIA	MÉDIAS	MEDIEN	MULTIMEDIA	MULTIMÉDIA	MEDIA	MEDIA	MULTIMEDIA
+sub_streaming	GAME STREAMING	STREAMING DE JEUX	SPIELE-STREAMING	STREAMING DE JUEGOS	STREAMING DE JOGOS	STREAMING DI GIOCHI	GAME STREAMING	STREAMING GIER
+apps	Apps	Applications	Apps	Aplicaciones	Aplicações	App	Apps	Aplikacje
+apps_hint	ALL APPS · PLAY STORE	TOUTES LES APPLIS · PLAY STORE	ALLE APPS · PLAY STORE	TODAS LAS APPS · PLAY STORE	TODAS AS APPS · PLAY STORE	TUTTE LE APP · PLAY STORE	ALLE APPS · PLAY STORE	WSZYSTKIE APLIKACJE · PLAY STORE
+apps_count	%d APPS	%d APPLIS	%d APPS	%d APPS	%d APPS	%d APP	%d APPS	APLIKACJE: %d
+no_sources	No input found	Aucune source détectée	Kein Eingang gefunden	No se encontró ninguna entrada	Nenhuma entrada encontrada	Nessun ingresso trovato	Geen ingang gevonden	Nie znaleziono wejść
+app_not_found	App not installed	Application non installée	App nicht installiert	Aplicación no instalada	Aplicação não instalada	App non installata	App niet geïnstalleerd	Aplikacja nie jest zainstalowana
+cannot_open	Cannot open	Impossible d\'ouvrir	Kann nicht geöffnet werden	No se puede abrir	Não é possível abrir	Impossibile aprire	Kan niet openen	Nie można otworzyć
+no_port	No HDMI input set: open Customize	Aucune entrée HDMI choisie : ouvrez Personnaliser	Kein HDMI-Eingang gewählt: Anpassen öffnen	Ninguna entrada HDMI elegida: abre Personalizar	Nenhuma entrada HDMI escolhida: abra Personalizar	Nessun ingresso HDMI scelto: apri Personalizza	Geen HDMI-ingang gekozen: open Aanpassen	Nie wybrano wejścia HDMI: otwórz Dostosuj
+no_port_short	NO INPUT	AUCUNE ENTRÉE	KEIN EINGANG	SIN ENTRADA	SEM ENTRADA	NESSUN INGRESSO	GEEN INGANG	BRAK WEJŚCIA
+customize	Customize	Personnaliser	Anpassen	Personalizar	Personalizar	Personalizza	Aanpassen	Dostosuj
+customize_hint	Changes are saved right away. Left: back home.	Tout est enregistré aussitôt. Gauche : retour à l\'accueil.	Alles wird sofort gespeichert. Links: zurück.	Todo se guarda al instante. Izquierda: volver.	Tudo é guardado de imediato. Esquerda: voltar.	Tutto viene salvato subito. Sinistra: torna indietro.	Alles wordt meteen opgeslagen. Links: terug.	Zmiany zapisują się od razu. W lewo: powrót.
+tiles	Tiles	Tuiles	Kacheln	Mosaicos	Mosaicos	Riquadri	Tegels	Kafelki
+language	Language	Langue	Sprache	Idioma	Idioma	Lingua	Taal	Język
+weather	Weather	Météo	Wetter	Tiempo	Meteorologia	Meteo	Weer	Pogoda
+on_home	On the home screen (%1$d/%2$d)	Sur l\'accueil (%1$d/%2$d)	Auf der Startseite (%1$d/%2$d)	En el inicio (%1$d/%2$d)	No início (%1$d/%2$d)	Nella home (%1$d/%2$d)	Op het startscherm (%1$d/%2$d)	Na ekranie głównym (%1$d/%2$d)
+add_tile	Add a tile	Ajouter une tuile	Kachel hinzufügen	Añadir un mosaico	Adicionar um mosaico	Aggiungi un riquadro	Tegel toevoegen	Dodaj kafelek
+group_hdmi	Consoles and HDMI devices	Consoles et appareils HDMI	Konsolen und HDMI-Geräte	Consolas y dispositivos HDMI	Consolas e dispositivos HDMI	Console e dispositivi HDMI	Consoles en HDMI-apparaten	Konsole i urządzenia HDMI
+group_apps	Apps	Applications	Apps	Aplicaciones	Aplicações	App	Apps	Aplikacje
+group_tv	TV	Télé	TV	TV	TV	TV	TV	TV
+not_installed	not installed	non installée	nicht installiert	no instalada	não instalada	non installata	niet geïnstalleerd	nie zainstalowana
+max_tiles	%d tiles at most	%d tuiles au maximum	Höchstens %d Kacheln	%d mosaicos como máximo	No máximo %d mosaicos	Al massimo %d riquadri	Maximaal %d tegels	Maksymalnie %d kafelków
+change_port	Change HDMI input	Changer d\'entrée HDMI	HDMI-Eingang ändern	Cambiar entrada HDMI	Mudar a entrada HDMI	Cambia ingresso HDMI	HDMI-ingang wijzigen	Zmień wejście HDMI
+remove	Remove	Retirer	Entfernen	Quitar	Remover	Rimuovi	Verwijderen	Usuń
+choose_port	%s: which HDMI input?	%s : quelle entrée HDMI ?	%s: welcher HDMI-Eingang?	%s: ¿qué entrada HDMI?	%s: que entrada HDMI?	%s: quale ingresso HDMI?	%s: welke HDMI-ingang?	%s: które wejście HDMI?
+system_language	TV language	Langue de la TV	Sprache des Fernsehers	Idioma del televisor	Idioma da TV	Lingua del televisore	Taal van de tv	Język telewizora
+weather_shown	Show the weather	Afficher la météo	Wetter anzeigen	Mostrar el tiempo	Mostrar a meteorologia	Mostra il meteo	Weer tonen	Pokazuj pogodę
+yes	Yes	Oui	Ja	Sí	Sim	Sì	Ja	Tak
+no	No	Non	Nein	No	Não	No	Nee	Nie
+city	City	Ville	Ort	Ciudad	Cidade	Città	Plaats	Miasto
+city_hint	Type a city name	Tapez le nom d\'une ville	Ortsname eingeben	Escribe una ciudad	Escreva uma cidade	Scrivi una città	Typ een plaatsnaam	Wpisz nazwę miasta
+search	Search	Rechercher	Suchen	Buscar	Pesquisar	Cerca	Zoeken	Szukaj
+weather_credit	Weather data: Open-Meteo (free, no account).	Données météo : Open-Meteo (gratuit, sans compte).	Wetterdaten: Open-Meteo (kostenlos, ohne Konto).	Datos del tiempo: Open-Meteo (gratis, sin cuenta).	Dados meteorológicos: Open-Meteo (grátis, sem conta).	Dati meteo: Open-Meteo (gratis, senza account).	Weergegevens: Open-Meteo (gratis, zonder account).	Dane pogodowe: Open-Meteo (za darmo, bez konta).
+no_network	No network connection	Pas de connexion réseau	Keine Netzwerkverbindung	Sin conexión de red	Sem ligação à rede	Nessuna connessione di rete	Geen netwerkverbinding	Brak połączenia z siecią
+city_not_found	City not found	Ville introuvable	Ort nicht gefunden	Ciudad no encontrada	Cidade não encontrada	Città non trovata	Plaats niet gevonden	Nie znaleziono miasta
+w_sunny	Sunny	Ensoleillé	Sonnig	Soleado	Ensolarado	Soleggiato	Zonnig	Słonecznie
+w_clear	Clear sky	Ciel dégagé	Klar	Despejado	Céu limpo	Sereno	Helder	Bezchmurnie
+w_mainly_clear	Mainly clear	Peu nuageux	Überwiegend klar	Mayormente despejado	Pouco nublado	Poco nuvoloso	Overwegend helder	Przeważnie bezchmurnie
+w_partly_cloudy	Partly cloudy	Éclaircies	Teilweise bewölkt	Parcialmente nublado	Parcialmente nublado	Parzialmente nuvoloso	Half bewolkt	Częściowe zachmurzenie
+w_overcast	Overcast	Couvert	Bedeckt	Nublado	Encoberto	Coperto	Bewolkt	Pochmurno
+w_fog	Fog	Brouillard	Nebel	Niebla	Nevoeiro	Nebbia	Mist	Mgła
+w_drizzle	Drizzle	Bruine	Nieselregen	Llovizna	Chuvisco	Pioviggine	Motregen	Mżawka
+w_rain	Rain	Pluie	Regen	Lluvia	Chuva	Pioggia	Regen	Deszcz
+w_snow	Snow	Neige	Schnee	Nieve	Neve	Neve	Sneeuw	Śnieg
+w_showers	Showers	Averses	Schauer	Chubascos	Aguaceiros	Rovesci	Buien	Przelotne opady
+w_snow_showers	Snow showers	Averses de neige	Schneeschauer	Chubascos de nieve	Aguaceiros de neve	Rovesci di neve	Sneeuwbuien	Przelotny śnieg
+w_storm	Thunderstorm	Orage	Gewitter	Tormenta	Trovoada	Temporale	Onweer	Burza
+w_unknown	—	—	—	—	—	—	—	—
+key_service_label	Home remote keys	Touches Accueil	Startseite-Tasten	Teclas de Inicio	Teclas do Início	Tasti Home	Starttoetsen	Klawisze ekranu głównego
+key_service_desc	Sends the app keys of the remote (YouTube, Netflix, Prime Video, Mic) to the actions set in config.properties.	Redirige les touches d\'applis de la télécommande (YouTube, Netflix, Prime Video, Micro) vers les actions de config.properties.	Leitet die App-Tasten der Fernbedienung (YouTube, Netflix, Prime Video, Mikrofon) auf die Aktionen aus config.properties um.	Redirige las teclas de apps del mando (YouTube, Netflix, Prime Video, Micrófono) a las acciones de config.properties.	Redireciona as teclas de apps do comando (YouTube, Netflix, Prime Video, Microfone) para as ações de config.properties.	Reindirizza i tasti app del telecomando (YouTube, Netflix, Prime Video, Microfono) alle azioni di config.properties.	Stuurt de app-toetsen van de afstandsbediening (YouTube, Netflix, Prime Video, Microfoon) naar de acties uit config.properties.	Przekierowuje klawisze aplikacji pilota (YouTube, Netflix, Prime Video, Mikrofon) na akcje z config.properties.
+fixed_tile	always there	toujours là	immer da	siempre presente	sempre presente	sempre presente	altijd aanwezig	zawsze widoczny
+sounds	Sounds	Sons	Töne	Sonidos	Sons	Suoni	Geluiden	Dźwięki
+sounds_on	Navigation sounds	Sons de navigation	Navigationstöne	Sonidos de navegación	Sons de navegação	Suoni di navigazione	Navigatiegeluiden	Dźwięki nawigacji

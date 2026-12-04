@@ -1,13 +1,13 @@
 package com.perso.tvhome;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.media.tv.TvInputInfo;
 import android.media.tv.TvInputManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.provider.Settings;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -19,7 +19,9 @@ import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class HomeActivity extends Activity {
 
@@ -34,41 +36,40 @@ public class HomeActivity extends Activity {
     private View sourcesOverlay;
     private LinearLayout sourcesList;
     private View lastFocused;
+    private View lastCard;
+    private boolean weatherShown;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable weatherTask = this::refreshWeather;
     private long lastWeatherFetch;
+    private long builtStamp;
+    private String builtLanguage;
+    private View cardsRow;
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(Prefs.wrap(base));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.home);
+        Sounds.init(this);
 
         tiles = findViewById(R.id.tiles);
+        cardsRow = findViewById(R.id.cards);
         appsBar = findViewById(R.id.card_apps);
         sourcesOverlay = findViewById(R.id.sources_overlay);
         sourcesList = findViewById(R.id.sources_list);
 
-        ((TextView) findViewById(R.id.console_title)).setText(Config.get(this, "console.label", "PS5"));
-        ((TextView) findViewById(R.id.console_sub)).setText(Config.get(this, "console.subtitle", "HDMI 2"));
-        ((TextView) findViewById(R.id.pc_title)).setText(Config.get(this, "pc.label", "PC"));
-        ((TextView) findViewById(R.id.pc_sub)).setText(Config.get(this, "pc.subtitle", "HDMI 1"));
-
-        setupCard(R.id.card_ps5, v -> Actions.openInput(this, Actions.consoleInput(this)));
-        setupCard(R.id.card_pc, v -> Actions.openInput(this, Actions.pcInput(this)));
-        setupCard(R.id.card_yt, v -> Actions.openApp(this, Actions.SMARTTUBE));
-        setupCard(R.id.card_src, v -> showSources());
-        setupCard(R.id.card_set, v -> Actions.launch(this, new Intent(Settings.ACTION_SETTINGS)));
-
         appsBar.setOnClickListener(v -> startActivity(new Intent(this, AppsActivity.class)));
         appsBar.setOnFocusChangeListener((v, hasFocus) -> {
-            float scale = hasFocus ? 1.03f : 1f;
-            v.animate().scaleX(scale).scaleY(scale)
-                    .translationZ(hasFocus ? 24f : 0f)
-                    .setDuration(160).start();
+            if (hasFocus) Sounds.navigation(this);
+            scale(v, hasFocus ? 1.03f : 1f);
         });
 
-        findViewById(R.id.card_ps5).requestFocus();
+        buildTiles();
 
         // Dernière météo connue tout de suite, puis rafraîchissement
         String cached = getSharedPreferences(PREFS, MODE_PRIVATE).getString("weather", null);
@@ -81,10 +82,116 @@ public class HomeActivity extends Activity {
         if (getIntent().getBooleanExtra(EXTRA_SOURCES, false)) handler.post(this::showSources);
     }
 
+    /** Crée les tuiles d'après les réglages (une seule fois, ou après Personnaliser). */
+    private void buildTiles() {
+        builtStamp = Prefs.stamp(this);
+        builtLanguage = Prefs.language(this);
+        ViewGroup row = (ViewGroup) cardsRow;
+        row.removeAllViews();
+
+        List<Prefs.Tile> list = Prefs.tiles(this);
+        Map<String, CharSequence> inputLabels = inputLabels();
+        float d = getResources().getDisplayMetrics().density;
+        // 5 tuiles : 156 dp ; au-delà elles se resserrent (largeur utile ~900 dp, 20 dp de marges par tuile)
+        int widthDp = Math.min(156, 900 / Math.max(1, list.size()) - 20);
+        int width = Math.round(widthDp * d);
+        LayoutInflater inflater = getLayoutInflater();
+        View first = null, last = null;
+
+        for (Prefs.Tile t : list) {
+            View card = inflater.inflate(R.layout.tile, row, false);
+            card.setId(View.generateViewId());
+            card.getLayoutParams().width = width;
+            card.setBackground(Tiles.background(this, t.type.glow));
+
+            ImageView art = card.findViewById(R.id.tile_art);
+            // Tuiles resserrées : l'illustration garde une marge sur les côtés
+            art.getLayoutParams().width = Math.min(art.getLayoutParams().width, width - Math.round(16 * d));
+            if (t.type.art != 0) art.setImageResource(t.type.art);
+            else art.setImageDrawable(Tiles.appArt(this, t.type.pkg));
+            TextView title = card.findViewById(R.id.tile_title);
+            title.setText(t.type.label(this));
+            if (widthDp < 120) title.setTextSize(14);
+            CharSequence sub;
+            if (t.type.kind == TileType.HDMI) {
+                sub = t.input != null ? inputLabels.get(t.input) : getString(R.string.no_port_short);
+                if (sub == null) sub = "HDMI";
+            } else {
+                sub = t.type.subRes != 0 ? getString(t.type.subRes) : "";
+            }
+            ((TextView) card.findViewById(R.id.tile_sub)).setText(sub.toString().toUpperCase());
+
+            card.setOnClickListener(v -> {
+                if (t.type.id.equals("sources")) showSources();
+                else Actions.openTile(this, t);
+            });
+            card.setOnFocusChangeListener((v, hasFocus) -> {
+                // Depuis la barre du bas, « haut » revient sur la dernière tuile
+                if (hasFocus) {
+                    appsBar.setNextFocusUpId(v.getId());
+                    Sounds.navigation(this);
+                }
+                scale(v, hasFocus ? 1.12f : 1f);
+            });
+            row.addView(card);
+            if (first == null) first = card;
+            last = card;
+        }
+        lastCard = last;
+        if (last != null) {
+            last.setNextFocusRightId(last.getId());
+        }
+        View focus = first != null ? first : appsBar;
+        focus.requestFocus();
+        findViewById(R.id.weather).setVisibility(Prefs.weatherOn(this) && weatherShown ? View.VISIBLE : View.INVISIBLE);
+    }
+
+    /** Noms des entrées de la TV (« HDMI 2 »…), pour le sous-titre des tuiles HDMI. */
+    private Map<String, CharSequence> inputLabels() {
+        Map<String, CharSequence> map = new HashMap<>();
+        TvInputManager tim = (TvInputManager) getSystemService(TV_INPUT_SERVICE);
+        if (tim == null) return map;
+        for (TvInputInfo info : tim.getTvInputList()) map.put(info.getId(), info.loadLabel(this));
+        return map;
+    }
+
+    private static void scale(View v, float s) {
+        v.animate().scaleX(s).scaleY(s).translationZ(s > 1f ? 24f : 0f).setDuration(160).start();
+    }
+
+    private void openCustomize() {
+        Sounds.navigation(this);
+        startActivity(new Intent(this, CustomizeActivity.class));
+        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        Sounds.key(event);
+        // « Droite » sur la dernière tuile : la page Personnaliser glisse depuis la droite
+        if (event.getAction() == KeyEvent.ACTION_DOWN && event.getKeyCode() == KeyEvent.KEYCODE_DPAD_RIGHT
+                && lastCard != null && getCurrentFocus() == lastCard
+                && sourcesOverlay.getVisibility() != View.VISIBLE) {
+            openCustomize();
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
-        if (System.currentTimeMillis() - lastWeatherFetch > WEATHER_REFRESH_MS) refreshWeather();
+        if (!Prefs.language(this).equals(builtLanguage)) {
+            recreate();
+            return;
+        }
+        if (Prefs.stamp(this) != builtStamp) {
+            buildTiles();
+            lastWeatherFetch = 0;   // la ville a peut-être changé
+            String cached = getSharedPreferences(PREFS, MODE_PRIVATE).getString("weather", null);
+            if (cached == null) findViewById(R.id.weather).setVisibility(View.INVISIBLE);
+        }
+        if (Prefs.weatherOn(this) && System.currentTimeMillis() - lastWeatherFetch > WEATHER_REFRESH_MS) refreshWeather();
     }
 
     @Override
@@ -112,9 +219,11 @@ public class HomeActivity extends Activity {
     }
 
     private void showWeather(Weather w) {
+        weatherShown = true;
+        if (!Prefs.weatherOn(this)) return;
         ((ImageView) findViewById(R.id.weather_icon)).setImageResource(w.icon());
         ((TextView) findViewById(R.id.weather_temp)).setText(w.temp + "°");
-        ((TextView) findViewById(R.id.weather_desc)).setText(getString(w.label()) + " · " + Config.get(this, "weather.city", "Paris"));
+        ((TextView) findViewById(R.id.weather_desc)).setText(getString(w.label()) + " · " + Prefs.city(this));
         ((TextView) findViewById(R.id.weather_range)).setText("↑ " + w.max + "°   ↓ " + w.min + "°");
         View block = findViewById(R.id.weather);
         if (block.getVisibility() != View.VISIBLE) {
@@ -130,19 +239,6 @@ public class HomeActivity extends Activity {
         // Bouton Home pressé alors qu'on est déjà là : on referme le panneau
         hideSources();
         if (intent.getBooleanExtra(EXTRA_SOURCES, false)) showSources();
-    }
-
-    private void setupCard(int id, View.OnClickListener onClick) {
-        View card = findViewById(id);
-        card.setOnClickListener(onClick);
-        card.setOnFocusChangeListener((v, hasFocus) -> {
-            // Depuis la barre Applications, « haut » revient sur la dernière tuile
-            if (hasFocus) appsBar.setNextFocusUpId(v.getId());
-            float scale = hasFocus ? 1.12f : 1f;
-            v.animate().scaleX(scale).scaleY(scale)
-                    .translationZ(hasFocus ? 24f : 0f)
-                    .setDuration(160).start();
-        });
     }
 
     private void showSources() {
@@ -174,6 +270,9 @@ public class HomeActivity extends Activity {
                 item.setOnClickListener(v -> {
                     hideSources();
                     Actions.openInput(this, id);
+                });
+                item.setOnFocusChangeListener((v, has) -> {
+                    if (has) Sounds.navigation(this);
                 });
                 sourcesList.addView(item);
             }
@@ -215,6 +314,7 @@ public class HomeActivity extends Activity {
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
+            Sounds.back(this);
             // Écran d'accueil : Retour ne fait que fermer le panneau
             hideSources();
             return true;

@@ -7,7 +7,7 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-/** Météo actuelle de la ville de config.properties, via Open-Meteo (gratuit, sans clé). */
+/** Météo actuelle de la ville choisie (Personnaliser, sinon config.properties), via Open-Meteo (gratuit, sans clé). */
 final class Weather {
 
     private static final String URL_API = "https://api.open-meteo.com/v1/forecast"
@@ -33,8 +33,7 @@ final class Weather {
     /** Appel réseau bloquant : à lancer hors du thread UI. */
     static String download(android.content.Context ctx) throws Exception {
         String url = String.format(java.util.Locale.ROOT, URL_API,
-                Config.getDouble(ctx, "weather.latitude", 48.8566),
-                Config.getDouble(ctx, "weather.longitude", 2.3522));
+                Prefs.latitude(ctx), Prefs.longitude(ctx));
         HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
         conn.setConnectTimeout(8000);
         conn.setReadTimeout(8000);

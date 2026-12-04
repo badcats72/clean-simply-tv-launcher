@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Une tuile de l'accueil (fond et couleur posés par HomeActivity) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Card">
+
+    <ImageView android:id="@+id/tile_art" style="@style/CardArt" />
+    <TextView android:id="@+id/tile_title" style="@style/CardTitle"
+        android:singleLine="true" android:ellipsize="end"
+        android:paddingStart="8dp" android:paddingEnd="8dp" />
+    <TextView android:id="@+id/tile_sub" style="@style/CardSub"
+        android:singleLine="true" android:ellipsize="end"
+        android:paddingStart="8dp" android:paddingEnd="8dp" />
+</FrameLayout>

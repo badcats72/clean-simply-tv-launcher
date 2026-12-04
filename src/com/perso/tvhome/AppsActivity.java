@@ -49,9 +49,15 @@ public class AppsActivity extends Activity {
     }
 
     @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(Prefs.wrap(base));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.apps);
+        Sounds.init(this);
     }
 
     @Override
@@ -162,6 +168,7 @@ public class AppsActivity extends Activity {
         cell.addView(label, tp);
 
         item.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) Sounds.navigation(this);
             float scale = hasFocus ? 1.1f : 1f;
             v.animate().scaleX(scale).scaleY(scale)
                     .translationZ(hasFocus ? 20f : 0f)
@@ -185,6 +192,18 @@ public class AppsActivity extends Activity {
         } catch (ActivityNotFoundException | SecurityException e) {
             Toast.makeText(this, R.string.cannot_open, Toast.LENGTH_SHORT).show();
         }
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        Sounds.key(event);
+        return super.dispatchKeyEvent(event);
+    }
+
+    @Override
+    public void onBackPressed() {
+        Sounds.back(this);
+        super.onBackPressed();
     }
 
     private int dp(int v) {

@@ -88,62 +88,41 @@
 
     <LinearLayout
         android:id="@+id/tiles"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal|bottom"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
         android:layout_marginBottom="44dp"
         android:clipChildren="false"
         android:clipToPadding="false"
         android:orientation="vertical">
 
-    <!-- Tuiles -->
+    <!-- Tuiles : créées par HomeActivity selon les réglages (Personnaliser) -->
     <LinearLayout
         android:id="@+id/cards"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
         android:clipChildren="false"
         android:clipToPadding="false"
-        android:orientation="horizontal">
+        android:orientation="horizontal" />
 
-        <FrameLayout android:id="@+id/card_ps5" style="@style/Card" android:background="@drawable/card_ps5">
-            <ImageView style="@style/CardArt" android:src="@drawable/img_ps5" />
-            <TextView android:id="@+id/console_title" style="@style/CardTitle" />
-            <TextView android:id="@+id/console_sub" style="@style/CardSub" />
-        </FrameLayout>
-
-        <FrameLayout android:id="@+id/card_pc" style="@style/Card" android:background="@drawable/card_pc">
-            <ImageView style="@style/CardArt" android:src="@drawable/img_pc" />
-            <TextView android:id="@+id/pc_title" style="@style/CardTitle" />
-            <TextView android:id="@+id/pc_sub" style="@style/CardSub" />
-        </FrameLayout>
-
-        <FrameLayout android:id="@+id/card_yt" style="@style/Card" android:background="@drawable/card_yt">
-            <ImageView style="@style/CardArt" android:src="@drawable/art_yt" />
-            <TextView style="@style/CardTitle" android:text="SmartTube" />
-            <TextView style="@style/CardSub" android:text="YOUTUBE" />
-        </FrameLayout>
-
-        <FrameLayout android:id="@+id/card_src" style="@style/Card" android:background="@drawable/card_src">
-            <ImageView style="@style/CardArt" android:src="@drawable/art_src" />
-            <TextView style="@style/CardTitle" android:text="@string/sources" />
-            <TextView style="@style/CardSub" android:text="@string/tile_sources_sub" />
-        </FrameLayout>
-
-        <FrameLayout android:id="@+id/card_set" style="@style/Card" android:background="@drawable/card_set">
-            <ImageView style="@style/CardArt" android:src="@drawable/art_set" />
-            <TextView style="@style/CardTitle" android:text="@string/tile_settings" />
-            <TextView style="@style/CardSub" android:text="@string/tile_settings_sub" />
-        </FrameLayout>
-    </LinearLayout>
-
-    <!-- Barre Applications -->
     <LinearLayout
-        android:id="@+id/card_apps"
         android:layout_width="match_parent"
         android:layout_height="60dp"
         android:layout_marginStart="10dp"
         android:layout_marginEnd="10dp"
         android:layout_marginTop="22dp"
+        android:clipChildren="false"
+        android:orientation="horizontal">
+
+    <!-- Barre Applications -->
+    <LinearLayout
+        android:id="@+id/card_apps"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
         android:background="@drawable/card_apps"
         android:foreground="@drawable/bar_focus"
         android:elevation="4dp"
@@ -182,6 +161,7 @@
             android:layout_height="24dp"
             android:layout_marginStart="8dp"
             android:src="@drawable/ic_chevron" />
+    </LinearLayout>
     </LinearLayout>
     </LinearLayout>
 

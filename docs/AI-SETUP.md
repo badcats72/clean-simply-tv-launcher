@@ -27,7 +27,11 @@ This is how the launcher was installed on the tested TV, written so that an AI a
 3. Test before writing anything: `adb shell am start -a android.intent.action.VIEW -d "content://android.media.tv/passthrough/<id, with / encoded as %2F>"`, then ask the user what the TV shows.
 4. Other chips (Realtek, Amlogic…) use other ids: take them from `dumpsys tv_input`, and set `sources.package` to the package that owns the TV's real inputs.
 
-## 3. Weather city
+## 3. Tiles, HDMI ports, language, city: on the TV
+
+Since the Customize screen exists, the user can do this part with the remote (Right on the Settings tile): add or remove tiles, pick the HDMI port of each device from the TV's own list, choose the language, search the weather city. Walk them through it, or set good starting values in `config.properties` (`tiles=`, `tile.<id>.input=`, `language=`, `weather.*`) so the first screen is already right. Values set in Customize win over `config.properties`.
+
+To find the coordinates of a city yourself (for `config.properties`):
 
 Find the coordinates with Open-Meteo's geocoding (free, no key):
 `https://geocoding-api.open-meteo.com/v1/search?name=<city>&count=1&language=en`.

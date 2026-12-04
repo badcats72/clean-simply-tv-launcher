@@ -9,6 +9,7 @@ Essential rules (details in AI-SETUP.md):
 - Undo is always possible: `scripts/restore.ps1 -Tv <ip>`.
 - Never flash firmware, never accept a TV system update for the user, never type passwords for them.
 - `adb shell input keyevent` bypasses the accessibility service: test remote keys with the real remote, asking the user to press them.
+- Keep it light: these are old, low-RAM TVs. No new library, nothing running in the background, the home screen is built once.
 - The project was tested on one TV (Continental / Vestel, Android 9, MediaTek): verify, do not assume.
 
-Code layout: `src/` (Java, no Gradle), `res/` (layouts, vectors, `values` English + `values-fr` French), `scripts/` (PowerShell + ADB: build, install, debloat, restore, SmartTube), `config.example.properties` (per-TV settings; the user's own `config.properties` is git-ignored), `docs/`. Code comments are in French.
+Code layout: `src/` (Java, no Gradle: `HomeActivity` home screen, `CustomizeActivity` Customize screen, `TileType` catalogue of tiles, `Prefs` settings saved on the TV, `KeyService` remote keys), `res/` (layouts, vectors, texts in 8 languages: `values` English, `values-fr`, `-de`, `-es`, `-pt`, `-it`, `-nl`, `-pl`; texts are kept in `docs/strings.tsv`, one column per language, and copied into the eight `strings.xml` files: a new text goes into all eight), `scripts/` (PowerShell + ADB: build, install, debloat, restore, SmartTube), `config.example.properties` (per-TV settings; the user's own `config.properties` is git-ignored), `docs/`. Code comments are in French.

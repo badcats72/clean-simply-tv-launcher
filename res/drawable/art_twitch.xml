@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="160dp" android:height="110dp"
+    android:viewportWidth="160" android:viewportHeight="110">
+    <!-- Logo de type Twitch -->
+    <path android:fillColor="#FF9146FF" android:pathData="M42,12 L34,30 V88 H54 V100 H66 L78,88 H96 L126,58 V12 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M48,22 H116 V54 L100,70 H82 L70,82 V70 H48 Z" />
+    <path android:fillColor="#FF9146FF" android:pathData="M72,34 h8 v20 h-8 Z M92,34 h8 v20 h-8 Z" />
+</vector>

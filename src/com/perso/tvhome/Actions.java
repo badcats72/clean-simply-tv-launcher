@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.media.tv.TvContract;
 import android.net.Uri;
+import android.provider.Settings;
 import android.widget.Toast;
 
 /** Actions partagées entre l'écran d'accueil et les touches de la télécommande. */
@@ -16,38 +17,70 @@ final class Actions {
     private Actions() {
     }
 
-    /** Exécute une action nommée de config.properties (touches de la télécommande). */
+    /**
+     * Exécute une action nommée de config.properties (touches de la télécommande) :
+     * smarttube, console (1re console de l'accueil), pc, tile:&lt;id&gt;, sources, apps, video.
+     */
     static boolean run(Context ctx, String action) {
+        if (action.startsWith("tile:")) return openTileById(ctx, action.substring(5));
         switch (action) {
             case "smarttube":
                 openApp(ctx, SMARTTUBE);
                 return true;
             case "console":
-                openInput(ctx, consoleInput(ctx));
-                return true;
+                for (Prefs.Tile t : Prefs.tiles(ctx)) {
+                    if (t.type.isConsole()) {
+                        openTile(ctx, t);
+                        return true;
+                    }
+                }
+                return false;
             case "pc":
-                openInput(ctx, pcInput(ctx));
-                return true;
+                return openTileById(ctx, "pc");
             case "video":
                 openVideo(ctx, Config.get(ctx, "video.url", "https://www.youtube.com/watch?v=wp2GVCZgpPE"));
                 return true;
             case "sources":
             case "apps":
-                Intent home = new Intent(ctx, action.equals("apps") ? AppsActivity.class : HomeActivity.class);
-                if (action.equals("sources")) home.putExtra(HomeActivity.EXTRA_SOURCES, true);
-                launch(ctx, home);
+                Intent i = new Intent(ctx, action.equals("apps") ? AppsActivity.class : HomeActivity.class);
+                if (action.equals("sources")) i.putExtra(HomeActivity.EXTRA_SOURCES, true);
+                launch(ctx, i);
                 return true;
             default:
                 return false;
         }
     }
 
-    static String consoleInput(Context ctx) {
-        return Config.get(ctx, "console.input", "com.mediatek.tvinput/.hdmi.HDMIInputService/HW5");
+    private static boolean openTileById(Context ctx, String id) {
+        for (Prefs.Tile t : Prefs.tiles(ctx)) {
+            if (t.type.id.equals(id)) {
+                openTile(ctx, t);
+                return true;
+            }
+        }
+        return false;
     }
 
-    static String pcInput(Context ctx) {
-        return Config.get(ctx, "pc.input", "com.mediatek.tvinput/.hdmi.HDMIInputService/HW4");
+    /** Ouvre une tuile (sauf « sources », géré par l'accueil). */
+    static void openTile(Context ctx, Prefs.Tile t) {
+        switch (t.type.kind) {
+            case TileType.HDMI:
+                if (t.input == null) {
+                    Toast.makeText(ctx, R.string.no_port, Toast.LENGTH_SHORT).show();
+                } else {
+                    openInput(ctx, t.input);
+                }
+                break;
+            case TileType.APP:
+                openApp(ctx, t.type.pkg);
+                break;
+            default:
+                if (t.type.id.equals("settings")) {
+                    launch(ctx, new Intent(Settings.ACTION_SETTINGS));
+                } else if (t.type.id.equals("tv")) {
+                    openApp(ctx, Config.get(ctx, "tv.package", "com.mediatek.wwtv.tvcenter"));
+                }
+        }
     }
 
     static void openInput(Context ctx, String inputId) {
