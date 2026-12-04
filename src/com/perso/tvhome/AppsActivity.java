@@ -202,7 +202,7 @@ public class AppsActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        Sounds.back(this);
+        Sounds.exit(this);
         super.onBackPressed();
     }
 

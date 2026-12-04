@@ -63,7 +63,11 @@ public class HomeActivity extends Activity {
         sourcesOverlay = findViewById(R.id.sources_overlay);
         sourcesList = findViewById(R.id.sources_list);
 
-        appsBar.setOnClickListener(v -> startActivity(new Intent(this, AppsActivity.class)));
+        Sounds.muteClick(appsBar);
+        appsBar.setOnClickListener(v -> {
+            Sounds.enter(this);
+            startActivity(new Intent(this, AppsActivity.class));
+        });
         appsBar.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) Sounds.navigation(this);
             scale(v, hasFocus ? 1.03f : 1f);
@@ -121,6 +125,7 @@ public class HomeActivity extends Activity {
             }
             ((TextView) card.findViewById(R.id.tile_sub)).setText(sub.toString().toUpperCase());
 
+            if (t.type.id.equals("sources")) Sounds.muteClick(card);
             card.setOnClickListener(v -> {
                 if (t.type.id.equals("sources")) showSources();
                 else Actions.openTile(this, t);
@@ -160,7 +165,7 @@ public class HomeActivity extends Activity {
     }
 
     private void openCustomize() {
-        Sounds.navigation(this);
+        Sounds.enter(this);
         startActivity(new Intent(this, CustomizeActivity.class));
         overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
     }
@@ -243,6 +248,7 @@ public class HomeActivity extends Activity {
 
     private void showSources() {
         if (sourcesOverlay.getVisibility() == View.VISIBLE) return;
+        Sounds.enter(this);
         lastFocused = getCurrentFocus();
         sourcesList.removeAllViews();
         String sourcesPackage = Config.get(this, "sources.package", "com.mediatek");
@@ -314,8 +320,9 @@ public class HomeActivity extends Activity {
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
-            Sounds.back(this);
-            // Écran d'accueil : Retour ne fait que fermer le panneau
+            // Écran d’accueil : Retour ne fait que fermer le panneau
+            if (sourcesOverlay.getVisibility() == View.VISIBLE) Sounds.exit(this);
+            else Sounds.back(this);
             hideSources();
             return true;
         }

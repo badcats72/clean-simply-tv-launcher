@@ -14,7 +14,7 @@ import android.widget.ScrollView;
 final class Sounds {
 
     private static SoundPool pool;
-    private static int navigation, back, validation;
+    private static int navigation, back, validation, exit;
     private static long lastArrowKey;
 
     private Sounds() {
@@ -33,6 +33,7 @@ final class Sounds {
         navigation = pool.load(app, R.raw.audio_navigation, 1);
         back = pool.load(app, R.raw.audio_retour, 1);
         validation = pool.load(app, R.raw.audio_validation, 1);
+        exit = pool.load(app, R.raw.audio_exit, 1);
     }
 
     /** À appeler pour chaque touche : distingue un déplacement voulu d'un focus posé par le code. */
@@ -91,6 +92,16 @@ final class Sounds {
 
     static void validation(Context ctx) {
         play(ctx, validation);
+    }
+
+    /** Ouverture d’une fenêtre (tiroir d’applis, Sources, Personnaliser, boîte de choix) : même son que la validation. */
+    static void enter(Context ctx) {
+        play(ctx, validation);
+    }
+
+    /** Fermeture d’une fenêtre. */
+    static void exit(Context ctx) {
+        play(ctx, exit);
     }
 
     private static void play(Context ctx, int id) {

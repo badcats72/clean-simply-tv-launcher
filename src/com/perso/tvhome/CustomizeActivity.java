@@ -120,7 +120,7 @@ public class CustomizeActivity extends Activity {
         // « Gauche » depuis le menu : retour à l'accueil, comme on est venu
         if (event.getAction() == KeyEvent.ACTION_DOWN && event.getKeyCode() == KeyEvent.KEYCODE_DPAD_LEFT
                 && menu.contains(getCurrentFocus())) {
-            Sounds.back(this);
+            Sounds.exit(this);
             finish();
             return true;
         }
@@ -242,10 +242,10 @@ public class CustomizeActivity extends Activity {
             Sounds.validation(this);
             render(rowIndex);
         });
-        Sounds.muteClick(new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        open(new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(t.type.label(this))
                 .setItems(labels.toArray(new String[0]), (dlg, which) -> actions.get(which).run())
-                .show().getListView());
+                );
     }
 
     interface PortCallback {
@@ -275,10 +275,10 @@ public class CustomizeActivity extends Activity {
             Toast.makeText(this, R.string.no_sources, Toast.LENGTH_SHORT).show();
             return;
         }
-        Sounds.muteClick(new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        open(new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(getString(R.string.choose_port, type.label(this)))
                 .setItems(labels.toArray(new String[0]), (dlg, which) -> cb.chosen(ids.get(which)))
-                .show().getListView());
+                );
     }
 
     private String inputName(String id) {
@@ -349,7 +349,8 @@ public class CustomizeActivity extends Activity {
                 .setTitle(R.string.city)
                 .setView(box)
                 .setPositiveButton(R.string.search, (dlg, w) -> geocode(input.getText().toString().trim()))
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(android.R.string.cancel, (dlg, w) -> Sounds.exit(this))
+                .setOnCancelListener(dlg -> Sounds.exit(this))
                 .create();
         // La touche d'action du clavier TV lance directement la recherche
         input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
@@ -358,6 +359,7 @@ public class CustomizeActivity extends Activity {
             geocode(input.getText().toString().trim());
             return true;
         });
+        Sounds.enter(this);
         dialog.show();
         input.requestFocus();
     }
@@ -399,7 +401,7 @@ public class CustomizeActivity extends Activity {
             if (!r.optString("country").isEmpty()) sb.append(" (").append(r.optString("country")).append(')');
             labels[i] = sb.toString();
         }
-        Sounds.muteClick(new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        open(new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.city)
                 .setItems(labels, (dlg, which) -> {
                     JSONObject r = results.optJSONObject(which);
@@ -407,7 +409,7 @@ public class CustomizeActivity extends Activity {
                     Sounds.validation(this);
                     render(1);
                 })
-                .show().getListView());
+                );
     }
 
     // --- Sons
@@ -423,9 +425,16 @@ public class CustomizeActivity extends Activity {
         });
     }
 
+    /** Boîte de choix : son d’ouverture, son de fermeture si on l’annule (Retour), pas de clic système. */
+    private void open(AlertDialog.Builder b) {
+        AlertDialog d = b.setOnCancelListener(dlg -> Sounds.exit(this)).show();
+        Sounds.muteClick(d.getListView());
+        Sounds.enter(this);
+    }
+
     @Override
     public void onBackPressed() {
-        Sounds.back(this);
+        Sounds.exit(this);
         super.onBackPressed();
     }
 

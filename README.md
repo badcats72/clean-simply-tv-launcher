@@ -32,7 +32,7 @@ Real screenshots of the TV (1920x1080 interface).
 
   Default: PS5, PC, [SmartTube](https://github.com/yuliskov/SmartTube) (the open source YouTube app without ads), Sources, Settings.
 - **Customize screen**, on the TV, with the remote: press **Right on the Settings tile** and the page slides in. Tiles (add or remove, pick the HDMI port of each device from the TV's own list), language, weather city (search by name) or no weather at all, navigation sounds on or off. Changes are saved at once; Left goes back home.
-- **Navigation sounds**: a short tick when moving between tiles, a sound for Back and one when a setting is confirmed in Customize. They can be turned off in Customize.
+- **Navigation sounds**: a short tick when moving between tiles, a sound when a window opens (apps drawer, Sources, Customize, choice lists) and when it closes, one for Back and one when a setting is confirmed in Customize. They replace the TV's own clicks and can be turned off in Customize.
 - **Apps bar** under the tiles: a grid of every installed app (with TV banners), for the day you need something else.
 - **Remote keys reassigned** (accessibility service, no root):
 
