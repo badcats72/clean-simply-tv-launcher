@@ -16,6 +16,8 @@ final class Sounds {
     private static SoundPool pool;
     private static int navigation, back, validation, exit;
     private static long lastArrowKey;
+    /** 80 % du volume principal : un peu en dessous du son de la TV. */
+    private static final float VOLUME = 0.8f;
 
     private Sounds() {
     }
@@ -26,7 +28,7 @@ final class Sounds {
         pool = new SoundPool.Builder()
                 .setMaxStreams(2)
                 .setAudioAttributes(new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                        .setUsage(AudioAttributes.USAGE_MEDIA)   // suit le volume principal de la TV
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                         .build())
                 .build();
@@ -86,6 +88,12 @@ final class Sounds {
         v.setSoundEffectsEnabled(!Prefs.soundsOn(v.getContext()));
     }
 
+    /** Son de navigation tout de suite ; le focus posé juste après (nouvel écran) ne le rejoue pas. */
+    static void navigationNow(Context ctx) {
+        lastArrowKey = 0;
+        play(ctx, navigation);
+    }
+
     static void back(Context ctx) {
         play(ctx, back);
     }
@@ -106,6 +114,6 @@ final class Sounds {
 
     private static void play(Context ctx, int id) {
         if (pool == null || !Prefs.soundsOn(ctx)) return;
-        pool.play(id, 1f, 1f, 1, 0, 1f);
+        pool.play(id, VOLUME, VOLUME, 1, 0, 1f);
     }
 }

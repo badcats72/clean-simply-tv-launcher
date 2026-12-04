@@ -165,7 +165,8 @@ public class HomeActivity extends Activity {
     }
 
     private void openCustomize() {
-        Sounds.enter(this);
+        // Un seul son, celui de navigation (comme un déplacement de tuile)
+        Sounds.navigationNow(this);
         startActivity(new Intent(this, CustomizeActivity.class));
         overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
     }
